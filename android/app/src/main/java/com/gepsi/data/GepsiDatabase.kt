@@ -9,7 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [Route::class, TrackPoint::class, Note::class],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 abstract class GepsiDatabase : RoomDatabase() {
@@ -33,13 +33,21 @@ abstract class GepsiDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE note ADD COLUMN outcome TEXT")
+                db.execSQL("ALTER TABLE note ADD COLUMN objection TEXT")
+                db.execSQL("ALTER TABLE note ADD COLUMN followUpHint TEXT")
+            }
+        }
+
         fun get(context: Context): GepsiDatabase =
             instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
                     GepsiDatabase::class.java,
                     "gepsi.db",
-                ).addMigrations(MIGRATION_1_2).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
             }
     }
 }

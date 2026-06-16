@@ -86,7 +86,7 @@ fun MapScreen(onOpenRoutes: () -> Unit) {
                 id = "note-${n.id}"
                 position = GeoPoint(n.lat, n.lon)
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-                title = n.text ?: "Voice note"
+                title = n.text ?: outcomeLabel(n.outcome) ?: "Voice note"
             }
             mapView.overlays.add(m)
         }
@@ -155,8 +155,8 @@ fun MapScreen(onOpenRoutes: () -> Unit) {
         val last = points.lastOrNull()
         NoteSheet(
             onDismiss = { noteSheetOpen = false },
-            onSave = { text, voicePath ->
-                if (last != null) vm.addNote(text, voicePath, last.lat, last.lon)
+            onSave = { text, voicePath, outcome, objection, followUpHint ->
+                if (last != null) vm.addNote(text, voicePath, outcome, objection, followUpHint, last.lat, last.lon)
                 noteSheetOpen = false
             }
         )

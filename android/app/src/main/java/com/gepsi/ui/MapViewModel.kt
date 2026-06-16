@@ -31,7 +31,15 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
         .flatMapLatest { id -> if (id == null) flowOf(emptyList()) else repo.observeNotes(id) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    fun addNote(text: String?, voicePath: String?, lat: Double, lon: Double) {
+    fun addNote(
+        text: String?,
+        voicePath: String?,
+        outcome: String?,
+        objection: String?,
+        followUpHint: String?,
+        lat: Double,
+        lon: Double,
+    ) {
         val routeId = activeRouteId.value ?: return
         viewModelScope.launch {
             repo.addNote(
@@ -42,6 +50,9 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
                     ts = System.currentTimeMillis(),
                     text = text?.takeIf { it.isNotBlank() },
                     voicePath = voicePath,
+                    outcome = outcome,
+                    objection = objection,
+                    followUpHint = followUpHint,
                 )
             )
         }

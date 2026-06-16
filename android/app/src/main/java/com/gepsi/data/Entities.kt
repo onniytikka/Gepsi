@@ -64,4 +64,11 @@ data class Note(
     val text: String? = null,
     val voicePath: String? = null,
     val synced: Boolean = false,
+    // Sales questionnaire fields (all nullable for backwards compat with old rows).
+    // outcome: SALE | NO_ANSWER | NOT_HOME | CALLBACK | DECLINED
+    val outcome: String? = null,
+    // objection: CONTRACT | PRICE | TIMING | NOT_INTERESTED | OTHER
+    val objection: String? = null,
+    // followUpHint: SOON | MONTH | NONE
+    val followUpHint: String? = null,
 )

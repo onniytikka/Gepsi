@@ -39,6 +39,9 @@ data class NoteExport(
     val ts: Long,
     val text: String?,
     val audioFile: String?,
+    val outcome: String?,
+    val objection: String?,
+    val followUpHint: String?,
 )
 
 val packageMoshi: Moshi = Moshi.Builder()

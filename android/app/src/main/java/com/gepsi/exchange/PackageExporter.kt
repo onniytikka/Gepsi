@@ -31,7 +31,10 @@ class PackageExporter(
                         voiceFiles[entry] = f
                         entry
                     }
-                NoteExport(lat = note.lat, lon = note.lon, ts = note.ts, text = note.text, audioFile = audioEntry)
+                NoteExport(
+                    lat = note.lat, lon = note.lon, ts = note.ts, text = note.text, audioFile = audioEntry,
+                    outcome = note.outcome, objection = note.objection, followUpHint = note.followUpHint,
+                )
             }
             RouteExport(
                 uuid = route.uuid,

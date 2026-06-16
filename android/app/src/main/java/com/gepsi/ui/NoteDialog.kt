@@ -30,6 +30,31 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gepsi.GepsiApp
 import com.gepsi.data.Note
 
+fun outcomeLabel(outcome: String?) = when (outcome) {
+    "SALE" -> "Sale"
+    "NO_ANSWER" -> "No answer"
+    "NOT_HOME" -> "Not home"
+    "CALLBACK" -> "Callback"
+    "DECLINED" -> "Declined"
+    else -> null
+}
+
+private fun objectionLabel(objection: String?) = when (objection) {
+    "CONTRACT" -> "Contract"
+    "PRICE" -> "Price"
+    "TIMING" -> "Wrong time"
+    "NOT_INTERESTED" -> "Not interested"
+    "OTHER" -> "Other"
+    else -> null
+}
+
+private fun followUpLabel(hint: String?) = when (hint) {
+    "SOON" -> "This week"
+    "MONTH" -> "Next month"
+    "NONE" -> "No date set"
+    else -> null
+}
+
 @Composable
 fun NoteDialog(note: Note, onDismiss: () -> Unit) {
     val controller = GepsiApp.get().audioPlayer
@@ -52,8 +77,22 @@ fun NoteDialog(note: Note, onDismiss: () -> Unit) {
         onDismissRequest = close,
         title = { Text("Note") },
         text = {
-            Column {
-                Text(note.text ?: if (note.voicePath != null) "Voice memo" else "(empty)")
+            Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                outcomeLabel(note.outcome)?.let {
+                    Text(it, style = MaterialTheme.typography.titleMedium)
+                }
+                val detail = listOfNotNull(
+                    objectionLabel(note.objection),
+                    followUpLabel(note.followUpHint)?.let { "Return: $it" },
+                ).joinToString(" · ")
+                if (detail.isNotEmpty()) {
+                    Text(detail, style = MaterialTheme.typography.bodySmall)
+                }
+                if (note.text != null) {
+                    Text(note.text)
+                } else if (note.outcome == null && note.voicePath == null) {
+                    Text("(empty)")
+                }
                 if (note.voicePath != null) {
                     VoicePlayer(voicePath = note.voicePath)
                 }
